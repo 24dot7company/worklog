@@ -153,7 +153,7 @@ for (const b of document.querySelectorAll('[data-type]')) {
   b.addEventListener('click', async () => {
     const name = $('who').value.trim();
     if (!$('site').value) return show('회사를 먼저 골라 주세요.', 'err');
-    if (!job) return show('클리닝인지 MRO인지 골라 주세요.', 'err');
+    if (!job) return show('작업을 골라 주세요.', 'err');
     if (!/^[가-힣a-zA-Z0-9 ]{1,20}$/.test(name)) return show('이름을 적어 주세요(한글, 영문, 숫자 20자 이내).', 'err');
     store.set('who', name);
     document.querySelectorAll('button').forEach(x => x.disabled = true);
