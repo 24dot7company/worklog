@@ -90,6 +90,8 @@ function drawJobs() {
 if (/KAKAOTALK/i.test(navigator.userAgent) && CFG.url) {
   $('kakaoOpen').href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(CFG.url);
   $('kakaoBox').hidden = false;
+  // 열자마자 한 번 바깥 브라우저로 넘긴다(2026-12-02 성태님 휴대폰: 안내 화면에서 버튼을 한 번 더 눌러야 했다). 안 넘어가면 위 버튼이 남는다.
+  location.href = $('kakaoOpen').href;
 }
 // 작업자 링크는 회사가 하나로 정해져 있어 고르는 칸을 숨기고 제목에 회사 이름을 보인다(다른 고객사 이름은 화면에 없다).
 const fixed = !CFG.setup && CFG.sites.length === 1;
